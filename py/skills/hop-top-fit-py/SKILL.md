@@ -4,7 +4,7 @@ description: Build with fit's Python port (distribution hop-top-fit, import fit)
 license: MIT
 compatibility: Python 3.11 or newer; pip install hop-top-fit
 metadata:
-  version: "0.1.0" # x-release-please-version
+  version: "0.1.0-alpha.1" # x-release-please-version
   min_version: "0.1.0"
 ---
 
@@ -74,7 +74,7 @@ Train from traces: [training](references/training.md).
 
 ## Versions
 
-Written for 0.1.0. # x-release-please-version
+Written for 0.1.0-alpha.1. # x-release-please-version
 Expects 0.1.0 or newer.
 
 Installed: `pip show hop-top-fit` or `uv pip show hop-top-fit`; uv prints the

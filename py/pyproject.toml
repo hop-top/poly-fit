@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hop-top-fit"
-version = "0.1.0a0"
+version = "0.1.0-alpha.1"
 description = "Train small advisor models to steer black-box LLMs"
 readme = "README.md"
 license = "MIT"
