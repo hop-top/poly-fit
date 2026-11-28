@@ -23,7 +23,7 @@
     },
     {
       "name": "hop-top-fit-py",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.1",
       "source_url": "https://github.com/hop-top/fit-py.git",
       "path": "skills/hop-top-fit-py",
       "description": "Build with fit's Python port (distribution hop-top-fit, import fit) to steer a frontier LLM with an advisor, record traces, and train an advisor with GRPO. Use when Python code imports fit, when the user wants to ingest traces, build a dataset, train or export an advisor model, when wiring the Anthropic, OpenAI or Ollama adapters, or when checking this port covers a capability. Not for choosing a language; use the hop-top-fit router."
