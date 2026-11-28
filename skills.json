@@ -2,14 +2,14 @@
   "skills": [
     {
       "name": "hop-top-fit",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.1",
       "source_url": "https://github.com/hop-top/fit.git",
       "path": "skills/hop-top-fit",
       "description": "Pick which fit port to build with (Go, Python, TypeScript, Rust or PHP, or the advisor HTTP contract for any other language). Use when choosing a language for advisor-steered LLM calls, when adding fit to an existing project, when asked which port can train an advisor, run multi-turn sessions or call a real LLM provider, or when a port lacks something the task needs. Not for writing code with one port; load that port's skill for that."
     },
     {
       "name": "hop-top-fit-go",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.1",
       "source_url": "https://github.com/hop-top/fit.git",
       "path": "skills/hop-top-fit-go",
       "description": "Build with fit's Go port (module hop.top/fit, package fit) and the fit command (serve, eval, trace). Use when Go code imports hop.top/fit, when implementing a Go Advisor, frontier Adapter or RewardScorer, when publishing session traces on an event bus, or when running fit serve, fit eval or fit trace. Not for training an advisor or choosing a language; use the hop-top-fit router."

@@ -4,7 +4,7 @@ description: Build with fit's Go port (module hop.top/fit, package fit) and the 
 license: MIT
 compatibility: Go 1.26 or newer; go get hop.top/fit
 metadata:
-  version: "0.1.0" # x-release-please-version
+  version: "0.1.0-alpha.1" # x-release-please-version
   min_version: "0.1.0"
 ---
 
@@ -71,7 +71,7 @@ environment variables: [CLI](references/cli.md). Build from source:
 
 ## Versions
 
-Written for 0.1.0. # x-release-please-version
+Written for 0.1.0-alpha.1. # x-release-please-version
 Expects 0.1.0 or newer.
 
 Installed: `go list -m hop.top/fit`; `scripts/detect-port.sh` shows what

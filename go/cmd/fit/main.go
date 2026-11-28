@@ -45,7 +45,7 @@ func main() {
 func newRoot() *cli.Root {
 	root := cli.New(cli.Config{
 		Name:    "fit",
-		Version: "0.1.0-alpha.0", // x-release-please-version
+		Version: "0.1.0-alpha.1", // x-release-please-version
 		Short:   "Train small advisor models to steer black-box LLMs",
 	}, cli.WithStatus(cli.StatusConfig{ExtraEnvKeys: []string{"FIT_*"}}))
 	root.RegisterStatusProvider("fit", fitStatusProvider)
