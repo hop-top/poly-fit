@@ -33,7 +33,7 @@ Issues = "https://github.com/hop-top/poly-fit/issues"
 fit-bench = "fit.bench.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff==0.17.5", "mypy>=1.10"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "pytest-cov==7.1.0", "deptry==0.25.1", "vulture==2.16", "ruff==0.17.5", "mypy>=1.10"]
 adapters = ["anthropic>=0.30", "openai>=1.30"]
 datasets = ["datasets>=5.2.0"]
 
@@ -54,3 +54,18 @@ markers = [
     "slow: marks tests needing network/large downloads (deselect with '-m \"not slow\"')",
     "gpu: marks tests requiring GPU/torch (deselect with '-m \"not gpu\"')",
 ]
+
+# Unused-dependency check (make unused:py). The optional training stack is
+# imported lazily and installed by the user, so it is not a declared dependency.
+[tool.deptry]
+optional_dependencies_dev_groups = ["dev"]
+
+[tool.deptry.per_rule_ignores]
+DEP001 = ["torch", "transformers", "trl", "gguf", "safetensors", "optimum"]
+DEP003 = ["huggingface_hub"]
+
+# Dead-code check (make unused:py): _GGUFWriter is an import-availability probe;
+# prev and curr are kept for the explain_iteration signature.
+[tool.vulture]
+min_confidence = 80
+ignore_names = ["_GGUFWriter", "prev", "curr"]

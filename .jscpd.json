@@ -1,0 +1,9 @@
+{
+  "path": ["go", "ts/src", "py/src", "rs/src", "php/src"],
+  "ignore": ["**/node_modules/**", "**/vendor/**", "**/dist/**", "**/target/**", "**/*_test.go", "**/skills/**"],
+  "minLines": 10,
+  "minTokens": 100,
+  "threshold": 2,
+  "reporters": ["console"],
+  "gitignore": true
+}

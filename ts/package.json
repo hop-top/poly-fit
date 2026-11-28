@@ -53,6 +53,9 @@
   "devDependencies": {
     "@types/js-yaml": "^4.0",
     "@types/node": "^25.6.0",
+    "@vitest/coverage-v8": "2.1.9",
+    "knip": "6.45.1",
+    "publint": "0.3.25",
     "typescript": "^6.0",
     "vitest": "^2.0"
   },

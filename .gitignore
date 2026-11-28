@@ -26,3 +26,4 @@ py/labeled-advisor.yaml
 py/trial-advisor-library.yaml
 py/distilled-advisor.yaml
 py/exported-sessions.json
+go/coverage.out
