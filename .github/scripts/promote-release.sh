@@ -83,7 +83,7 @@ fetch_extension() {
       git -C "$tmp" fetch -q --depth 1 origin "$ref" &&
       git -C "$tmp" checkout -q FETCH_HEAD &&
       (cd "$tmp/scripts/release-please-target" &&
-        npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2)
+        npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2) # readiness: npm-ok (own lock)
   }; then
     rm -rf "$tmp"
     die "could not fetch or install hop-top/.github@$ref"
