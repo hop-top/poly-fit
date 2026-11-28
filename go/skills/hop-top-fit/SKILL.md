@@ -3,7 +3,7 @@ name: hop-top-fit
 description: Pick which fit port to build with (Go, Python, TypeScript, Rust or PHP, or the advisor HTTP contract for any other language). Use when choosing a language for advisor-steered LLM calls, when adding fit to an existing project, when asked which port can train an advisor, run multi-turn sessions or call a real LLM provider, or when a port lacks something the task needs. Not for writing code with one port; load that port's skill for that.
 license: MIT
 metadata:
-  version: "0.1.0" # x-release-please-version
+  version: "0.1.0-alpha.1" # x-release-please-version
   min_version: "0.1.0"
 ---
 
@@ -71,7 +71,7 @@ installed, follow [install](references/install.md).
 
 ## Versions
 
-Written for 0.1.0. # x-release-please-version
+Written for 0.1.0-alpha.1. # x-release-please-version
 Expects 0.1.0 or newer.
 
 Port skills carry their own Versions block; update them the same way. Newer
