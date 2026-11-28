@@ -30,7 +30,7 @@
     },
     {
       "name": "hop-top-fit-rs",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.1",
       "source_url": "https://github.com/hop-top/fit-rs.git",
       "path": "skills/hop-top-fit-rs",
       "description": "Build with fit's Rust port (crate hop-top-fit, library hop_top_fit) to steer a frontier LLM with an advisor, run one-shot or multi-turn sessions with real Anthropic, OpenAI or Ollama calls, and write traces. Use when Rust code depends on hop-top-fit, when implementing the Advisor, Adapter or RewardScorer traits, or when checking this port covers a capability. Not for training an advisor or choosing a language; use the hop-top-fit router."

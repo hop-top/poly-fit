@@ -4,7 +4,7 @@ description: Build with fit's Rust port (crate hop-top-fit, library hop_top_fit)
 license: MIT
 compatibility: Rust edition 2021 with tokio; cargo add hop-top-fit
 metadata:
-  version: "0.1.0" # x-release-please-version
+  version: "0.1.0-alpha.1" # x-release-please-version
   min_version: "0.1.0"
 ---
 
@@ -70,7 +70,7 @@ Types and behaviour: [session and adapters](references/session-and-adapters.md).
 
 ## Versions
 
-Written for 0.1.0. # x-release-please-version
+Written for 0.1.0-alpha.1. # x-release-please-version
 Expects 0.1.0 or newer.
 
 Installed: `cargo tree -i hop-top-fit` or the `Cargo.lock` entry;
