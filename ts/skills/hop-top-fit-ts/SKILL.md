@@ -4,7 +4,7 @@ description: Build with fit's TypeScript port (npm @hop-top/fit) to steer a fron
 license: MIT
 compatibility: Node 18 or newer, ESM; pnpm add @hop-top/fit
 metadata:
-  version: "0.1.0" # x-release-please-version
+  version: "0.1.0-alpha.1" # x-release-please-version
   min_version: "0.1.0"
 ---
 
@@ -66,7 +66,7 @@ Details: [session and traces](references/session-and-traces.md).
 
 ## Versions
 
-Written for 0.1.0. # x-release-please-version
+Written for 0.1.0-alpha.1. # x-release-please-version
 Expects 0.1.0 or newer.
 
 Installed: `npm ls @hop-top/fit` or `pnpm ls @hop-top/fit`;
