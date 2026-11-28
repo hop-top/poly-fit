@@ -8,11 +8,26 @@ version = "0.1.0a0"
 description = "Train small advisor models to steer black-box LLMs"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["llm", "advisor", "steering", "grpo", "agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
 requires-python = ">=3.11"
 dependencies = [
     "httpx>=0.27",
     "pyyaml>=6.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/hop-top/poly-fit"
+Repository = "https://github.com/hop-top/poly-fit"
+Source = "https://github.com/hop-top/poly-fit/tree/next/py"
+Issues = "https://github.com/hop-top/poly-fit/issues"
 
 [project.scripts]
 fit-bench = "fit.bench.cli:main"
@@ -21,6 +36,9 @@ fit-bench = "fit.bench.cli:main"
 dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff==0.17.5", "mypy>=1.10"]
 adapters = ["anthropic>=0.30", "openai>=1.30"]
 datasets = ["datasets>=5.2.0"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "LICENSE"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/fit"]

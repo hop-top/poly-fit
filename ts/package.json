@@ -2,12 +2,35 @@
   "name": "@hop-top/fit",
   "version": "0.1.0-alpha.0",
   "description": "Train small advisor models to steer black-box LLMs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hop-top/poly-fit.git",
+    "directory": "ts"
+  },
+  "homepage": "https://github.com/hop-top/poly-fit/tree/next/ts#readme",
+  "bugs": {
+    "url": "https://github.com/hop-top/poly-fit/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "llm",
+    "advisor",
+    "steering",
+    "grpo",
+    "agents"
+  ],
   "type": "module",
   "engines": {
     "node": ">=18.0.0"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
   "exports": {
     ".": {
       "import": "./dist/index.js",
@@ -33,5 +56,7 @@
     "typescript": "^6.0",
     "vitest": "^2.0"
   },
-  "license": "MIT"
+  "publishConfig": {
+    "access": "public"
+  }
 }
