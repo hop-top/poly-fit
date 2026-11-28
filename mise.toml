@@ -8,10 +8,24 @@ node = "22.23.3"
 pnpm = "12.16.0"
 python = "3.13.13"
 uv = "0.13.6"
-rust = "1.99.1"
+rust = { version = "1.99.1", components = "clippy,rustfmt,llvm-tools-preview" }
 ruff = "0.17.5"
 lychee = "0.24.2"
 bats = "1.14.0"
+
+# Quality gates (make quality): exact pins, each release older than 14 days.
+# publint, knip and the coverage provider are devDependencies of ts/; deptry,
+# vulture and pytest-cov are py dev extras (deptry reads the project env); the
+# PHP dependency analyser is a require-dev of php/.
+goreleaser = "2.20.2"
+"npm:jscpd" = "5.4.3"
+"go:golang.org/x/vuln/cmd/govulncheck" = "1.9.0"
+"go:golang.org/x/tools/cmd/deadcode" = "0.52.0"
+"cargo:cargo-deny" = "0.20.2"
+"cargo:cargo-machete" = "0.9.2"
+"cargo:cargo-llvm-cov" = "0.9.1"
+"pipx:twine" = "7.0.0"
+"pipx:pip-audit" = "2.10.1"
 
 [tasks.install]
 description = "Install every port's dependencies"

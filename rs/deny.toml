@@ -1,0 +1,7 @@
+# cargo deny check advisories (make audit:rs).
+#
+# Known vulnerabilities and unsound code fail the check. Unmaintained crates
+# are reported, not failed: abandonment is not a vulnerability and rarely has
+# a same-day replacement.
+[advisories]
+unmaintained = "none"
