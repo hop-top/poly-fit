@@ -182,11 +182,7 @@ meta\:go:
 		|| { echo "meta:go: go.mod module must be hop.top/fit" >&2; exit 1; }
 
 meta\:ts:
-	@cd $(TS_DIR) && jq -e --arg url "git+$(REPO_URL).git" \
-		'.repository.type == "git" and .repository.url == $$url and .repository.directory == "ts" \
-		 and (.license|type == "string") and (.homepage|type == "string") \
-		 and (.bugs.url|type == "string") and .publishConfig.access == "public"' package.json >/dev/null \
-		|| { echo "meta:ts: package.json needs repository{type,url=git+$(REPO_URL).git,directory=ts}, license, homepage, bugs.url, publishConfig.access=public" >&2; exit 1; }
+	@cd $(TS_DIR) && jq -e --arg url "git+$(REPO_URL).git" '.repository.type == "git" and .repository.url == $$url and .repository.directory == "ts" and (.license|type == "string") and (.homepage|type == "string") and (.bugs.url|type == "string") and .publishConfig.access == "public"' package.json >/dev/null || { echo "meta:ts: package.json needs repository{type,url=git+$(REPO_URL).git,directory=ts}, license, homepage, bugs.url, publishConfig.access=public" >&2; exit 1; }
 
 meta\:py:
 	@cd $(PY_DIR) && python3 -c 'import sys, tomllib; p = tomllib.load(open("pyproject.toml", "rb"))["project"]; \
@@ -195,16 +191,11 @@ meta\:py:
 		bad and sys.exit("meta:py: pyproject.toml missing or wrong: " + ", ".join(bad))' $(REPO_URL)
 
 meta\:rs:
-	@cd $(RS_DIR) && cargo metadata --no-deps --format-version 1 --offline 2>/dev/null \
-		| jq -e --arg url "$(REPO_URL)" '.packages[0] | .repository == $$url \
-		 and (.license|type == "string") and (.readme|type == "string") and (.description|type == "string")' >/dev/null \
-		|| { echo "meta:rs: Cargo.toml needs repository=$(REPO_URL), license, readme, description" >&2; exit 1; }
+	@cd $(RS_DIR) && cargo metadata --no-deps --format-version 1 --offline 2>/dev/null | jq -e --arg url "$(REPO_URL)" '.packages[0] | .repository == $$url and (.license|type == "string") and (.readme|type == "string") and (.description|type == "string")' >/dev/null || { echo "meta:rs: Cargo.toml needs repository=$(REPO_URL), license, readme, description" >&2; exit 1; }
 
 # `version` must stay out: Packagist takes the version from the mirror tag.
 meta\:php:
-	@cd $(PHP_DIR) && jq -e '(.license|type == "string") and (.support.source|startswith("$(REPO_URL)")) \
-		and (.support.issues|startswith("$(REPO_URL)")) and (has("version")|not)' composer.json >/dev/null \
-		|| { echo "meta:php: composer.json needs license, support.source and support.issues under $(REPO_URL), and no version field" >&2; exit 1; }
+	@cd $(PHP_DIR) && jq -e '(.license|type == "string") and (.support.source|startswith("$(REPO_URL)")) and (.support.issues|startswith("$(REPO_URL)")) and (has("version")|not)' composer.json >/dev/null || { echo "meta:php: composer.json needs license, support.source and support.issues under $(REPO_URL), and no version field" >&2; exit 1; }
 
 # --- Quality (audit, unused, pkgcheck, coverage, dupes) ---
 # Tools are pinned in mise.toml (go, rs, py, jscpd) and in each port's own
