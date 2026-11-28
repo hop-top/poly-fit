@@ -212,7 +212,7 @@ audit\:go:
 	cd $(GO_DIR) && govulncheck ./...
 
 audit\:ts:
-	cd $(TS_DIR) && pnpm audit --prod --audit-level=high
+	cd $(TS_DIR) && pnpm audit --audit-level=high
 
 audit\:py:
 	cd $(PY_DIR) && uv export --frozen --no-emit-project --no-hashes 2>/dev/null \
