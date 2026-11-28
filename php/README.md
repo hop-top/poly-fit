@@ -7,7 +7,7 @@ Train small advisor models to steer black-box LLMs. PHP port of
 composer require hop-top/fit
 ```
 
-Pre-release (`0.1.0-alpha`): APIs may change without notice.
+Pre-release: APIs may change without notice.
 
 - Docs, spec and the other ports: <https://github.com/hop-top/poly-fit>
 - Source of this port: <https://github.com/hop-top/poly-fit/tree/next/php>
