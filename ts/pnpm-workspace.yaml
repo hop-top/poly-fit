@@ -1,3 +1,6 @@
 # pnpm 12 fails install on unreviewed dependency build scripts; esbuild (vite) is the only one.
+# packages: this directory is the workspace root (pnpm 9 requires the field).
+packages:
+  - "."
 allowBuilds:
   esbuild: true
