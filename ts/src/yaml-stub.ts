@@ -1,9 +1,9 @@
-import yaml from "js-yaml";
+import { dump as yamlDump, load as yamlLoad, JSON_SCHEMA } from "js-yaml";
 
 export function dump(obj: unknown): string {
-  return yaml.dump(obj, { lineWidth: -1, noRefs: true, schema: yaml.JSON_SCHEMA });
+  return yamlDump(obj, { lineWidth: -1, noRefs: true, schema: JSON_SCHEMA });
 }
 
 export function load(text: string): unknown {
-  return yaml.load(text, { schema: yaml.JSON_SCHEMA });
+  return yamlLoad(text, { schema: JSON_SCHEMA });
 }
