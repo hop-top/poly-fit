@@ -77,7 +77,7 @@ jobs:
           node-version: "22"
       - uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: 12.16.0
       - name: Install and audit
         working-directory: ts
         run: |

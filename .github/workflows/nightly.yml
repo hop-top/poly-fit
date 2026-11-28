@@ -61,7 +61,7 @@ jobs:
         if: matrix.language == 'ts'
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 9
+          version: 12.16.0
 
       - name: TS lint + test
         if: matrix.language == 'ts'
