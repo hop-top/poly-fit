@@ -176,7 +176,7 @@ class TestMissGuidedMutator:
 class TestJunkFilterMutator:
     def test_path_is_junk(self):
         m = JunkFilterMutator()
-        rec = _rec(advice_text="/Users/foo/bar/baz.py is the file")
+        rec = _rec(advice_text="/Users/foo/bar/baz.py is the file")  # readiness: synthetic-path
         config: dict[str, Any] = {}
         out = m.mutate(config, _result(), [rec])
         assert "junk_ids" in out
@@ -224,7 +224,7 @@ class TestJunkFilterMutator:
         m = JunkFilterMutator()
         records = [
             _rec(id="clean", advice_text="Use worktrees for isolation."),
-            _rec(id="junk1", advice_text="/Users/x/y.py"),
+            _rec(id="junk1", advice_text="/Users/x/y.py"),  # readiness: synthetic-path
             _rec(id="junk2", advice_text="short"),
         ]
         out = m.mutate({}, _result(), records)
