@@ -16,7 +16,7 @@
     },
     {
       "name": "hop-top-fit-ts",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.1",
       "source_url": "https://github.com/hop-top/fit-ts.git",
       "path": "skills/hop-top-fit-ts",
       "description": "Build with fit's TypeScript port (npm @hop-top/fit) to steer a frontier LLM with an advisor, run one-shot or multi-turn sessions, and record traces. Use when code imports @hop-top/fit, when adding fit to a Node project, when implementing an Advisor, Adapter or RewardScorer in TypeScript, or when checking this port covers a capability. Not for training an advisor or choosing a language; use the hop-top-fit router."
