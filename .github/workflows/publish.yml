@@ -49,7 +49,6 @@ jobs:
           ecosystem: py
           package: hop-top-fit
           mirror: hop-top/fit-py
-          pypi-auth: token
           test-command: 'python -m pip install -e ".[dev]" && python -m pytest -q'
         fit-rs:
           dir: rs
