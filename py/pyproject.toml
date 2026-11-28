@@ -61,7 +61,7 @@ markers = [
 optional_dependencies_dev_groups = ["dev"]
 
 [tool.deptry.per_rule_ignores]
-DEP001 = ["torch", "transformers", "trl", "gguf", "safetensors", "optimum"]
+DEP001 = ["torch", "transformers", "trl", "gguf", "safetensors", "optimum", "huggingface_hub"]
 DEP003 = ["huggingface_hub"]
 
 # Dead-code check (make unused:py): _GGUFWriter is an import-availability probe;
