@@ -1,6 +1,6 @@
 {
   "name": "hop-top-fit-go",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha.1",
   "description": "Build with fit's Go port (module hop.top/fit, package fit) and the fit command (serve, eval, trace). Use when Go code imports hop.top/fit, when implementing a Go Advisor, frontier Adapter or RewardScorer, when publishing session traces on an event bus, or when running fit serve, fit eval or fit trace. Not for training an advisor or choosing a language; use the hop-top-fit router.",
   "author": {
     "name": "hop-top",
