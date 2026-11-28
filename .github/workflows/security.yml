@@ -82,7 +82,7 @@ jobs:
         working-directory: ts
         run: |
           pnpm install --frozen-lockfile --ignore-workspace
-          pnpm audit --prod
+          pnpm audit
 
   composer-audit:
     name: composer audit
