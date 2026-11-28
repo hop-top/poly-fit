@@ -27,3 +27,6 @@ py/trial-advisor-library.yaml
 py/distilled-advisor.yaml
 py/exported-sessions.json
 go/coverage.out
+
+# pnpm is the ts package manager; a stray npm lock feeds Dependabot stale versions
+ts/package-lock.json
