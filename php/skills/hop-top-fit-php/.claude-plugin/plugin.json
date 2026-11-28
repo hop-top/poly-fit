@@ -1,6 +1,6 @@
 {
   "name": "hop-top-fit-php",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha.1",
   "description": "Build with fit's PHP port (Composer package hop-top/fit, namespace HopTop\\Fit) to run a one-shot advisor-steered LLM session, score the output and write a trace. Use when PHP code requires hop-top/fit, when implementing AdvisorInterface, AdapterInterface or RewardScorerInterface, or when asked whether the PHP port can do something. The port ships interfaces, scorers and a trace writer only; it says what is missing and when to switch ports.",
   "author": {
     "name": "hop-top",
