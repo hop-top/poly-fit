@@ -1,0 +1,5 @@
+{"type": "queue-operation", "sessionId": "ses-005", "operation": "enqueue", "timestamp": "2025-03-15T14:00:00Z"}
+{"type": "system", "sessionId": "ses-005", "message": {"role": "system", "content": [{"type": "text", "text": "You are a deployment helper."}]}, "cwd": "/home/user/deploy", "timestamp": "2025-03-15T14:00:01Z", "version": "1.2.0", "gitBranch": "release/v2"}
+{"type": "user", "sessionId": "ses-005", "message": {"role": "user", "content": [{"type": "text", "text": "Deploy to staging"}]}, "cwd": "/home/user/deploy", "timestamp": "2025-03-15T14:00:05Z"}
+{"type": "queue-operation", "sessionId": "ses-005", "operation": "dequeue", "timestamp": "2025-03-15T14:00:06Z"}
+{"type": "assistant", "sessionId": "ses-005", "message": {"role": "assistant", "content": [{"type": "text", "text": "Deploying to staging environment now."}]}, "cwd": "/home/user/deploy", "timestamp": "2025-03-15T14:00:10Z"}

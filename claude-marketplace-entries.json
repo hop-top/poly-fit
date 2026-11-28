@@ -1,0 +1,111 @@
+[
+  {
+    "name": "hop-top-fit",
+    "description": "Pick which fit port to build with (Go, Python, TypeScript, Rust or PHP, or the advisor HTTP contract for any other language). Use when choosing a language for advisor-steered LLM calls, when adding fit to an existing project, when asked which port can train an advisor, run multi-turn sessions or call a real LLM provider, or when a port lacks something the task needs. Not for writing code with one port; load that port's skill for that.",
+    "source": {
+      "source": "git-subdir",
+      "url": "https://github.com/hop-top/fit.git",
+      "path": "skills/hop-top-fit"
+    },
+    "homepage": "https://github.com/hop-top/fit/blob/main/skills/hop-top-fit/SKILL.md",
+    "license": "MIT",
+    "category": "development",
+    "keywords": [
+      "hop-top",
+      "fit",
+      "agent-skill",
+      "router",
+      "sdk-selection"
+    ]
+  },
+  {
+    "name": "hop-top-fit-go",
+    "description": "Build with fit's Go port (module hop.top/fit, package fit) and the fit command (serve, eval, trace). Use when Go code imports hop.top/fit, when implementing a Go Advisor, frontier Adapter or RewardScorer, when publishing session traces on an event bus, or when running fit serve, fit eval or fit trace. Not for training an advisor or choosing a language; use the hop-top-fit router.",
+    "source": {
+      "source": "git-subdir",
+      "url": "https://github.com/hop-top/fit.git",
+      "path": "skills/hop-top-fit-go"
+    },
+    "homepage": "https://github.com/hop-top/fit/blob/main/skills/hop-top-fit-go/SKILL.md",
+    "license": "MIT",
+    "category": "development",
+    "keywords": [
+      "hop-top",
+      "fit",
+      "agent-skill",
+      "go"
+    ]
+  },
+  {
+    "name": "hop-top-fit-ts",
+    "description": "Build with fit's TypeScript port (npm @hop-top/fit) to steer a frontier LLM with an advisor, run one-shot or multi-turn sessions, and record traces. Use when code imports @hop-top/fit, when adding fit to a Node project, when implementing an Advisor, Adapter or RewardScorer in TypeScript, or when checking this port covers a capability. Not for training an advisor or choosing a language; use the hop-top-fit router.",
+    "source": {
+      "source": "git-subdir",
+      "url": "https://github.com/hop-top/fit-ts.git",
+      "path": "skills/hop-top-fit-ts"
+    },
+    "homepage": "https://github.com/hop-top/fit-ts/blob/main/skills/hop-top-fit-ts/SKILL.md",
+    "license": "MIT",
+    "category": "development",
+    "keywords": [
+      "hop-top",
+      "fit",
+      "agent-skill",
+      "typescript"
+    ]
+  },
+  {
+    "name": "hop-top-fit-py",
+    "description": "Build with fit's Python port (distribution hop-top-fit, import fit) to steer a frontier LLM with an advisor, record traces, and train an advisor with GRPO. Use when Python code imports fit, when the user wants to ingest traces, build a dataset, train or export an advisor model, when wiring the Anthropic, OpenAI or Ollama adapters, or when checking this port covers a capability. Not for choosing a language; use the hop-top-fit router.",
+    "source": {
+      "source": "git-subdir",
+      "url": "https://github.com/hop-top/fit-py.git",
+      "path": "skills/hop-top-fit-py"
+    },
+    "homepage": "https://github.com/hop-top/fit-py/blob/main/skills/hop-top-fit-py/SKILL.md",
+    "license": "MIT",
+    "category": "development",
+    "keywords": [
+      "hop-top",
+      "fit",
+      "agent-skill",
+      "python"
+    ]
+  },
+  {
+    "name": "hop-top-fit-rs",
+    "description": "Build with fit's Rust port (crate hop-top-fit, library hop_top_fit) to steer a frontier LLM with an advisor, run one-shot or multi-turn sessions with real Anthropic, OpenAI or Ollama calls, and write traces. Use when Rust code depends on hop-top-fit, when implementing the Advisor, Adapter or RewardScorer traits, or when checking this port covers a capability. Not for training an advisor or choosing a language; use the hop-top-fit router.",
+    "source": {
+      "source": "git-subdir",
+      "url": "https://github.com/hop-top/fit-rs.git",
+      "path": "skills/hop-top-fit-rs"
+    },
+    "homepage": "https://github.com/hop-top/fit-rs/blob/main/skills/hop-top-fit-rs/SKILL.md",
+    "license": "MIT",
+    "category": "development",
+    "keywords": [
+      "hop-top",
+      "fit",
+      "agent-skill",
+      "rust"
+    ]
+  },
+  {
+    "name": "hop-top-fit-php",
+    "description": "Build with fit's PHP port (Composer package hop-top/fit, namespace HopTop\\Fit) to run a one-shot advisor-steered LLM session, score the output and write a trace. Use when PHP code requires hop-top/fit, when implementing AdvisorInterface, AdapterInterface or RewardScorerInterface, or when asked whether the PHP port can do something. The port ships interfaces, scorers and a trace writer only; it says what is missing and when to switch ports.",
+    "source": {
+      "source": "git-subdir",
+      "url": "https://github.com/hop-top/fit-php.git",
+      "path": "skills/hop-top-fit-php"
+    },
+    "homepage": "https://github.com/hop-top/fit-php/blob/main/skills/hop-top-fit-php/SKILL.md",
+    "license": "MIT",
+    "category": "development",
+    "keywords": [
+      "hop-top",
+      "fit",
+      "agent-skill",
+      "php"
+    ]
+  }
+]

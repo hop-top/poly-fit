@@ -1,0 +1,167 @@
+"""fit.training — advisor model training pipeline.
+
+All submodules use lazy imports so core `fit` works without training deps.
+"""
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .auto_loop import (
+        AutoLoop,
+        AutoLoopConfig,
+        AutoLoopResult,
+        IterationResult,
+        Mutator,
+        NoopMutator,
+    )
+    from .github import GitHubReviewFetcher, GitHubSourceConfig
+    from .session_reward import (
+        CompositeSessionReward,
+        ConversationFlowReward,
+        EditQualityReward,
+        SessionOutcomeReward,
+        ToolSuccessReward,
+    )
+    from .tracer import TraceIngestConfig, TraceIngester, TraceRecord
+    from .variant_ranker import IntentClusterer, ScoredVariant, VariantRanker
+
+
+def __getattr__(name: str) -> object:
+    """Lazy-import training submodules on first access."""
+    _modules = {
+        "AutoLoop": ".auto_loop",
+        "AutoLoopConfig": ".auto_loop",
+        "AutoLoopResult": ".auto_loop",
+        "IterationResult": ".auto_loop",
+        "Mutator": ".auto_loop",
+        "NoopMutator": ".auto_loop",
+        "TraceIngestConfig": ".tracer",
+        "TraceIngester": ".tracer",
+        "TraceRecord": ".tracer",
+        "DatasetBuilder": ".dataset",
+        "FitDataset": ".dataset",
+        "TrainingExample": ".dataset",
+        "GRPOConfig": ".grpo",
+        "GRPOTrainer": ".grpo",
+        "TrainingResult": ".grpo",
+        "RewardFn": ".reward_fn",
+        "ExactMatchReward": ".reward_fn",
+        "RubricJudgeReward": ".reward_fn",
+        "LLMJudgeReward": ".reward_fn",
+        "UserSignalReward": ".reward_fn",
+        "CompositeReward": ".reward_fn",
+        "ModelExporter": ".export",
+        "IntentClusterer": ".variant_ranker",
+        "ScoredVariant": ".variant_ranker",
+        "VariantRanker": ".variant_ranker",
+        "ToolSuccessReward": ".session_reward",
+        "EditQualityReward": ".session_reward",
+        "ConversationFlowReward": ".session_reward",
+        "SessionOutcomeReward": ".session_reward",
+        "CompositeSessionReward": ".session_reward",
+        "UspToolCall": ".usp_spec",
+        "UspTurn": ".usp_spec",
+        "UspSession": ".usp_spec",
+        "UspSessionMapping": ".usp_spec",
+        "UspSessionReader": ".usp_reader",
+        "SessionConverter": ".usp_converter",
+        "UspPipeline": ".usp_pipeline",
+        "ClustererProtocol": ".usp_pipeline",
+        "RankerProtocol": ".usp_pipeline",
+        "DefaultClusterer": ".usp_pipeline",
+        "DefaultRanker": ".usp_pipeline",
+        "SessionTrainer": ".session_trainer",
+        "SessionTrainingConfig": ".session_trainer",
+        "GeminiSession": ".gemini_reader",
+        "GeminiSessionReader": ".gemini_reader",
+        "ThoughtChain": ".thoughts_extractor",
+        "extract_thought_chains": ".thoughts_extractor",
+        "to_trace_record": ".thoughts_extractor",
+        "RewardGuidedMutator": ".mutations",
+        "MissGuidedMutator": ".mutations",
+        "JunkFilterMutator": ".mutations",
+        "LLMGuidedMutator": ".mutations",
+        "CompositeMutator": ".mutations",
+        "CheckpointManager": ".rollback",
+        "IterationDiff": ".interpretability",
+        "explain_iteration": ".interpretability",
+        "format_explanation": ".interpretability",
+        "build_auto_parser": ".auto_cli",
+        "create_mutators": ".auto_cli",
+        "run_auto_optimize": ".auto_cli",
+        "GitHubSourceConfig": ".github",
+        "GitHubReviewFetcher": ".github",
+    }
+    if name in _modules:
+        import importlib
+
+        mod = importlib.import_module(_modules[name], __name__)
+        return getattr(mod, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+__all__ = [
+    "AutoLoop",
+    "AutoLoopConfig",
+    "AutoLoopResult",
+    "CheckpointManager",
+    "ClustererProtocol",
+    "CompositeMutator",
+    "CompositeReward",
+    "CompositeSessionReward",
+    "ConversationFlowReward",
+    "DatasetBuilder",
+    "DefaultClusterer",
+    "DefaultRanker",
+    "EditQualityReward",
+    "ExactMatchReward",
+    "FitDataset",
+    "GRPOConfig",
+    "GRPOTrainer",
+    "GeminiSession",
+    "GeminiSessionReader",
+    "GitHubReviewFetcher",
+    "GitHubSourceConfig",
+    "IntentClusterer",
+    "IterationDiff",
+    "IterationResult",
+    "JunkFilterMutator",
+    "LLMGuidedMutator",
+    "LLMJudgeReward",
+    "MissGuidedMutator",
+    "ModelExporter",
+    "Mutator",
+    "NoopMutator",
+    "RankerProtocol",
+    "RewardFn",
+    "RewardGuidedMutator",
+    "RubricJudgeReward",
+    "ScoredVariant",
+    "SessionConverter",
+    "SessionOutcomeReward",
+    "SessionTrainer",
+    "SessionTrainingConfig",
+    "ThoughtChain",
+    "ToolSuccessReward",
+    "TraceIngestConfig",
+    "TraceIngester",
+    "TraceRecord",
+    "TrainingExample",
+    "TrainingResult",
+    "UserSignalReward",
+    "UspPipeline",
+    "UspSession",
+    "UspSessionMapping",
+    "UspSessionReader",
+    "UspToolCall",
+    "UspTurn",
+    "VariantRanker",
+    "build_auto_parser",
+    "create_mutators",
+    "explain_iteration",
+    "extract_thought_chains",
+    "format_explanation",
+    "run_auto_optimize",
+    "to_trace_record",
+]

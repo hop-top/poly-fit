@@ -1,0 +1,69 @@
+name: release-please
+
+# The branch decides the version (target versioning, RELEASING.md):
+#   next         prereleases: counter on the line, a new line at alpha.0
+#   main         stable: rc packages cut to their target, stable packages
+#                patch-only, alpha and beta skipped
+#   release/x.y  maintenance: patches only
+# One committed config on every branch; nothing is patched per branch, so
+# merges between next and main stay conflict-free.
+#
+# googleapis/release-please-action does not know `versioning: "target"`: the
+# shared workflow runs release-please with the hop-top/.github extension,
+# under the release-bot App token (release PRs by the bot trigger downstream
+# workflows and sidestep the CODEOWNERS self-approval block). Labels come
+# from the config.
+#
+# Pin: the full commit SHA of a hop-top/.github release that carries the
+# target-versioning extension (v0.15.0 and later), version in a trailing
+# comment; `tooling-ref` names the same commit. The pin stays a SHA, not the
+# moving v0 tag, so the release run and the promotion replay use the same
+# code. scripts/promote-release.sh and release-promote-gate.yml read the pin
+# from the `uses:` line and accept only a full SHA; release-please-preflight.yml
+# carries the same pin. Move all three together.
+
+on:
+  push:
+    # release/<major>.<minor> only: the extension's maintenance role.
+    branches: [main, next, 'release/[0-9]+.[0-9]+']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  # A branch with no role falls back to the package's `prerelease` flag:
+  # release only from main, next or release/<major>.<minor> (the extension's
+  # maintenance pattern ^release/\d+\.\d+$), which a push filter glob and a
+  # job `if:` cannot express. Also covers workflow_dispatch from any branch.
+  branch-role:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      release: ${{ steps.role.outputs.release }}
+    steps:
+      - id: role
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          if [[ "$REF" =~ ^refs/heads/(main|next|release/[0-9]+\.[0-9]+)$ ]]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::$REF has no release role (main, next, release/<major>.<minor>): not releasing"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  release-please:
+    needs: branch-role
+    if: needs.branch-role.outputs.release == 'true'
+    permissions:
+      contents: read
+    uses: hop-top/.github/.github/workflows/release-please-on-push.yml@895393467cd6c819fb07a2ad88ca3e60e620be9a # v0.20.0
+    secrets:
+      RELEASE_BOT_APP_ID: ${{ secrets.RELEASE_BOT_APP_ID }}
+      RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+    with:
+      config-file: .github/release-please-config.json
+      manifest-file: .github/.release-please-manifest.json
+      versioning-extension: true
+      tooling-ref: 895393467cd6c819fb07a2ad88ca3e60e620be9a # v0.20.0

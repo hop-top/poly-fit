@@ -1,0 +1,24 @@
+{
+  "name": "hop-top/fit",
+  "description": "Train small advisor models to steer black-box LLMs",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": "^8.3",
+    "symfony/yaml": "^7"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11",
+    "phpstan/phpstan": "^2.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "HopTop\\Fit\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "HopTop\\Fit\\Tests\\": "tests/"
+    }
+  }
+}

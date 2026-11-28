@@ -1,0 +1,22 @@
+# Toolchain pins: exact versions; contributor flow is `mise install && make check`.
+# php and composer are not pinned here: mise builds php from source, so install
+# PHP 8.3+ and Composer with the system package manager (the devcontainer does).
+
+[tools]
+go = "1.27.4"
+node = "22.23.3"
+pnpm = "12.16.0"
+python = "3.13.13"
+uv = "0.13.6"
+rust = "1.99.1"
+ruff = "0.17.5"
+lychee = "0.24.2"
+bats = "1.14.0"
+
+[tasks.install]
+description = "Install every port's dependencies"
+run = "make install"
+
+[tasks.check]
+description = "Lint, typecheck and test every port"
+run = "make check"

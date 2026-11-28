@@ -1,0 +1,5 @@
+{"type": "system", "sessionId": "ses-004", "message": {"role": "system", "content": [{"type": "text", "text": "You are a code reviewer."}]}, "cwd": "/home/user/review", "timestamp": "2025-03-15T13:00:00Z", "version": "1.3.0", "gitBranch": "pr/42"}
+{"type": "user", "sessionId": "ses-004", "message": {"role": "user", "content": [{"type": "text", "text": "Review the diff"}]}, "cwd": "/home/user/review", "timestamp": "2025-03-15T13:00:05Z"}
+{"type": "assistant", "sessionId": "ses-004", "message": {"role": "assistant", "content": [{"type": "text", "text": "The diff looks clean. One suggestion: add error handling in the parse function."}]}, "cwd": "/home/user/review", "timestamp": "2025-03-15T13:00:10Z"}
+{"type": "user", "sessionId": "ses-004", "message": {"role": "user", "content": [{"type": "text", "text": "Good point, anything else?"}]}, "cwd": "/home/user/review", "timestamp": "2025-03-15T13:05:00Z"}
+{"type": "assistant", "sessionId": "ses-004", "message": {"role": "assistant", "content": [{"type": "text", "text": "Consider adding a docstring to the public API."}]}, "cwd": "/home/user/review", "timestamp": "2025-03-15T13:05:05Z"}

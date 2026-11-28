@@ -1,0 +1,45 @@
+# Hooks mirroring the CI lint gate (.github/workflows/ci.yml).
+#
+#   pre-commit install --hook-type pre-commit
+#
+# .githooks/pre-push (enabled by `make setup`) still runs the full lint + test
+# gate before a push. Bypass once with `git commit --no-verify`; check the
+# whole tree with `pre-commit run --all-files`.
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+        exclude: ^\.github/workflows/
+      - id: end-of-file-fixer
+        exclude: ^spec/v1\.0/fixtures/
+      - id: trailing-whitespace
+        exclude: ^spec/v1\.0/fixtures/
+      - id: check-merge-conflict
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.7
+    hooks:
+      - id: actionlint
+
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (py)
+        entry: bash -c 'cd py && ruff check src/ tests/'
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: gofmt
+        name: gofmt (go)
+        entry: bash -c 'out=$(gofmt -l go); test -z "$out" || { echo "$out"; exit 1; }'
+        language: system
+        types: [go]
+        pass_filenames: false
+      - id: cargo-fmt
+        name: cargo fmt (rs)
+        entry: bash -c 'cd rs && cargo fmt --check'
+        language: system
+        types: [rust]
+        pass_filenames: false

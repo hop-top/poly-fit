@@ -1,0 +1,287 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "separate-pull-requests": true,
+  "pull-request-title-pattern": "chore(release): ${component} ${version}",
+  "component-no-space": true,
+  "include-component-in-tag": true,
+  "tag-separator": "/",
+  "label": "status:release-pending",
+  "release-label": "status:release-tagged",
+  "changelog-sections": [
+    {
+      "type": "feat",
+      "section": "Features"
+    },
+    {
+      "type": "fix",
+      "section": "Bug Fixes"
+    },
+    {
+      "type": "perf",
+      "section": "Performance"
+    },
+    {
+      "type": "refactor",
+      "section": "Refactored",
+      "hidden": true
+    },
+    {
+      "type": "chore",
+      "section": "Miscellaneous",
+      "hidden": true
+    },
+    {
+      "type": "docs",
+      "section": "Documentation",
+      "hidden": true
+    },
+    {
+      "type": "test",
+      "section": "Tests",
+      "hidden": true
+    },
+    {
+      "type": "ci",
+      "section": "CI",
+      "hidden": true
+    },
+    {
+      "type": "build",
+      "section": "Build",
+      "hidden": true
+    }
+  ],
+  "plugins": [
+    {
+      "type": "target-context",
+      "stableBranches": [
+        "main"
+      ],
+      "prereleaseBranches": [
+        "next"
+      ]
+    },
+    {
+      "type": "conditional-linked-versions",
+      "groupName": "fit",
+      "components": [
+        "fit",
+        "fit-ts",
+        "fit-py",
+        "fit-rs",
+        "fit-php"
+      ]
+    }
+  ],
+  "packages": {
+    "go": {
+      "release-type": "go",
+      "component": "fit",
+      "changelog-path": "CHANGELOG.md",
+      "prerelease": true,
+      "prerelease-type": "alpha.0",
+      "versioning": "target",
+      "initial-version": "0.1.0-alpha.0",
+      "bump-minor-pre-major": true,
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "cmd/fit/main.go"
+        },
+        {
+          "type": "generic",
+          "path": "skills/hop-top-fit/SKILL.md"
+        },
+        {
+          "type": "json",
+          "path": "skills/hop-top-fit/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "/skills.json",
+          "jsonpath": "$.skills[?(@.name=='hop-top-fit')].version"
+        },
+        {
+          "type": "generic",
+          "path": "skills/hop-top-fit-go/SKILL.md"
+        },
+        {
+          "type": "json",
+          "path": "skills/hop-top-fit-go/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "/skills.json",
+          "jsonpath": "$.skills[?(@.name=='hop-top-fit-go')].version"
+        }
+      ]
+    },
+    "ts": {
+      "release-type": "node",
+      "component": "fit-ts",
+      "changelog-path": "CHANGELOG.md",
+      "prerelease": true,
+      "prerelease-type": "alpha.0",
+      "versioning": "target",
+      "initial-version": "0.1.0-alpha.0",
+      "bump-minor-pre-major": true,
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "skills/hop-top-fit-ts/SKILL.md"
+        },
+        {
+          "type": "json",
+          "path": "skills/hop-top-fit-ts/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "/skills.json",
+          "jsonpath": "$.skills[?(@.name=='hop-top-fit-ts')].version"
+        }
+      ]
+    },
+    "py": {
+      "release-type": "python",
+      "component": "fit-py",
+      "changelog-path": "CHANGELOG.md",
+      "prerelease": true,
+      "prerelease-type": "alpha.0",
+      "versioning": "target",
+      "initial-version": "0.1.0-alpha.0",
+      "bump-minor-pre-major": true,
+      "package-name": "hop-top-fit",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "src/fit/__init__.py"
+        },
+        {
+          "type": "generic",
+          "path": "skills/hop-top-fit-py/SKILL.md"
+        },
+        {
+          "type": "json",
+          "path": "skills/hop-top-fit-py/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "/skills.json",
+          "jsonpath": "$.skills[?(@.name=='hop-top-fit-py')].version"
+        }
+      ]
+    },
+    "rs": {
+      "release-type": "rust",
+      "component": "fit-rs",
+      "changelog-path": "CHANGELOG.md",
+      "prerelease": true,
+      "prerelease-type": "alpha.0",
+      "versioning": "target",
+      "initial-version": "0.1.0-alpha.0",
+      "bump-minor-pre-major": true,
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "skills/hop-top-fit-rs/SKILL.md"
+        },
+        {
+          "type": "json",
+          "path": "skills/hop-top-fit-rs/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "/skills.json",
+          "jsonpath": "$.skills[?(@.name=='hop-top-fit-rs')].version"
+        }
+      ]
+    },
+    "php": {
+      "release-type": "php",
+      "component": "fit-php",
+      "changelog-path": "CHANGELOG.md",
+      "prerelease": true,
+      "prerelease-type": "alpha.0",
+      "versioning": "target",
+      "initial-version": "0.1.0-alpha.0",
+      "bump-minor-pre-major": true,
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "skills/hop-top-fit-php/SKILL.md"
+        },
+        {
+          "type": "json",
+          "path": "skills/hop-top-fit-php/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "/skills.json",
+          "jsonpath": "$.skills[?(@.name=='hop-top-fit-php')].version"
+        }
+      ]
+    },
+    "spec/v1.0": {
+      "release-type": "simple",
+      "component": "fit-spec",
+      "initial-version": "1.0.0-alpha.0",
+      "changelog-path": "CHANGELOG.md",
+      "changelog-sections": [
+        {
+          "type": "feat",
+          "section": "Features"
+        },
+        {
+          "type": "fix",
+          "section": "Bug Fixes"
+        },
+        {
+          "type": "perf",
+          "section": "Performance"
+        },
+        {
+          "type": "docs",
+          "section": "Specification"
+        },
+        {
+          "type": "refactor",
+          "section": "Refactoring",
+          "hidden": true
+        },
+        {
+          "type": "test",
+          "section": "Tests",
+          "hidden": true
+        },
+        {
+          "type": "build",
+          "section": "Build",
+          "hidden": true
+        },
+        {
+          "type": "ci",
+          "section": "CI",
+          "hidden": true
+        },
+        {
+          "type": "chore",
+          "section": "Miscellaneous",
+          "hidden": true
+        }
+      ],
+      "prerelease": true,
+      "prerelease-type": "alpha.0",
+      "versioning": "target",
+      "bump-minor-pre-major": true,
+      "extra-files": [
+        "README.md"
+      ]
+    }
+  }
+}

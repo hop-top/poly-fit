@@ -1,0 +1,19 @@
+{
+  "name": "hop-top-fit",
+  "version": "0.1.0",
+  "description": "Pick which fit port to build with (Go, Python, TypeScript, Rust or PHP, or the advisor HTTP contract for any other language). Use when choosing a language for advisor-steered LLM calls, when adding fit to an existing project, when asked which port can train an advisor, run multi-turn sessions or call a real LLM provider, or when a port lacks something the task needs. Not for writing code with one port; load that port's skill for that.",
+  "author": {
+    "name": "hop-top",
+    "url": "https://github.com/hop-top"
+  },
+  "homepage": "https://github.com/hop-top/fit/blob/main/skills/hop-top-fit/SKILL.md",
+  "repository": "https://github.com/hop-top/fit",
+  "license": "MIT",
+  "keywords": [
+    "hop-top",
+    "fit",
+    "agent-skill",
+    "router",
+    "sdk-selection"
+  ]
+}

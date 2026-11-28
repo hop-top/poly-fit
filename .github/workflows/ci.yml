@@ -1,0 +1,162 @@
+name: CI
+
+on:
+  push:
+    branches: [main, next]
+  pull_request:
+    branches: [main, next]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ${{ matrix.language }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [go, ts, py, rs, php]
+        include:
+          - language: ts
+            node-version: "22"
+          - language: py
+            python-version: "3.11"
+          - language: rs
+            rust-toolchain: stable
+          - language: php
+            php-version: "8.3"
+
+    steps:
+      - uses: actions/checkout@v6
+
+      # --- Go ---
+      - name: Setup Go
+        if: matrix.language == 'go'
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go/go.mod
+          cache-dependency-path: go/go.sum
+
+      - name: Go install + lint + test
+        if: matrix.language == 'go'
+        run: |
+          make install\:go
+          make lint\:go
+          make test\:go
+
+      # --- TypeScript ---
+      - name: Setup Node
+        if: matrix.language == 'ts'
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Setup pnpm
+        if: matrix.language == 'ts'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: TS install + lint + test
+        if: matrix.language == 'ts'
+        run: |
+          make install\:ts
+          make lint\:ts
+          make test\:ts
+
+      # --- Python ---
+      - name: Setup Python
+        if: matrix.language == 'py'
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Python install + lint + test
+        if: matrix.language == 'py'
+        run: |
+          make install\:py
+          make lint\:py
+          make test\:py
+
+      # --- Rust ---
+      - name: Setup Rust
+        if: matrix.language == 'rs'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Rust cache
+        if: matrix.language == 'rs'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rs
+
+      - name: Rust install + lint + test
+        if: matrix.language == 'rs'
+        run: |
+          make install\:rs
+          make lint\:rs
+          make test\:rs
+
+      # --- PHP ---
+      - name: Setup PHP
+        if: matrix.language == 'php'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: composer:v2
+
+      - name: PHP install + lint + test
+        if: matrix.language == 'php'
+        run: |
+          make install\:php
+          make lint\:php
+          make test\:php
+
+  docker-build:
+    name: Docker build verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build fit image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: false
+          load: true
+          tags: fit:ci
+
+      - name: Verify fit image
+        run: docker run --rm fit:ci --version
+
+      - name: Build fit-coach image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.coach
+          push: false
+          load: true
+          tags: fit-coach:ci
+
+      - name: Verify fit-coach image
+        run: docker run --rm fit-coach:ci --version
+
+  # The required check (`ci-ok / gate`). always() so it reports even when a
+  # job failed or was skipped; the shared gate fails on any failure or
+  # cancellation and passes success and skipped.
+  ci-ok:
+    if: always()
+    needs: [ci, docker-build]
+    uses: hop-top/.github/.github/workflows/ci-gate.yml@895393467cd6c819fb07a2ad88ca3e60e620be9a # v0.20.0
+    with:
+      needs: ${{ toJSON(needs) }}

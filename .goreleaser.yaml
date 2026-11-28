@@ -1,0 +1,56 @@
+version: 2
+
+project_name: fit
+
+# Builds the `fit` binary for every `fit/v<version>` release. publish.yml runs
+# this through hop-top/.github goreleaser-on-tag.yml, which synthesizes a bare
+# `v<version>` tag for GoReleaser and uploads dist/*.tar.gz, dist/*.zip and
+# dist/checksums.txt to the real `fit/v<version>` release itself.
+
+dist: dist
+
+builds:
+  - id: fit
+    dir: go
+    main: ./cmd/fit
+    binary: fit
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+      - -X main.commit={{.Commit}}
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      - goos: windows
+        goarch: arm64
+
+archives:
+  - id: default
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+changelog:
+  # release-please writes the changelog.
+  disable: true
+
+release:
+  # GoReleaser OSS cannot publish to the prefixed `fit/v<version>` release;
+  # goreleaser-on-tag.yml uploads the archives and checksums.txt instead.
+  disable: true
