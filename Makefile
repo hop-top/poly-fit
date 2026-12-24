@@ -66,7 +66,7 @@ build\:go:
 	cd $(GO_DIR) && go build ./...
 
 build\:ts:
-	cd $(TS_DIR) && npx tsc
+	cd $(TS_DIR) && pnpm exec tsc
 
 build\:rs:
 	cd $(RS_DIR) && cargo build
@@ -82,7 +82,7 @@ test\:go:
 	cd $(GO_DIR) && go test ./... -count=1
 
 test\:ts:
-	cd $(TS_DIR) && npx vitest run
+	cd $(TS_DIR) && pnpm exec vitest run
 
 test\:rs:
 	cd $(RS_DIR) && cargo test
@@ -125,7 +125,7 @@ lint\:go:
 	cd $(GO_DIR) && go vet ./...
 
 lint\:ts:
-	cd $(TS_DIR) && npx tsc --noEmit
+	cd $(TS_DIR) && pnpm exec tsc --noEmit
 
 lint\:rs:
 	cd $(RS_DIR) && cargo clippy -- -D warnings
@@ -138,7 +138,7 @@ lint\:php:
 format:
 	cd $(PY_DIR) && ruff format src/ tests/
 	cd $(GO_DIR) && gofmt -w .
-	cd $(TS_DIR) && npx prettier --write .
+	cd $(TS_DIR) && pnpm dlx prettier --write .
 	cd $(RS_DIR) && cargo fmt
 	cd $(PHP_DIR) && vendor/bin/php-cs-fixer fix src/
 
