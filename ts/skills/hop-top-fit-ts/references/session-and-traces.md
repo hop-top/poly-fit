@@ -64,6 +64,6 @@ payload))` throws after `close()`. Topics: `TOPIC_TRACE_CREATED`
 
 ## Build and test
 
-`cd ts && npx tsc` builds to `dist/`; `npx vitest run` tests; `npx tsc --noEmit`
+`cd ts && pnpm exec tsc` builds to `dist/`; `pnpm exec vitest run` tests; `pnpm exec tsc --noEmit`
 lints. The snippet test is `tests/skill-snippets.test.ts`; `vitest.config.ts`
 aliases `@hop-top/fit` to `src/index.ts` for it.
